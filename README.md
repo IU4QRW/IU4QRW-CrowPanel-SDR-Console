@@ -56,8 +56,14 @@ La cartella di esportazione salvata nel progetto è quella del PC dell'autore: p
 | `cat_test` | Programma di prova dei comandi CAT |
 | `manuale` | Manuali in PDF e sorgenti HTML |
 
-## Componenti di terze parti
+## Licenza
 
-`sdr_controller_lvgl/src/lvgl` contiene [LVGL](https://github.com/lvgl/lvgl) 9.1.0, distribuita con licenza MIT ([testo](sdr_controller_lvgl/src/lvgl/LICENCE.txt)).
+Copyright (C) 2026 IU4QRW
+
+Questo progetto è software libero, distribuito con licenza **GNU General Public License v3.0**: puoi usarlo, modificarlo e ridistribuirlo alle condizioni indicate nel file [LICENSE](LICENSE). È fornito senza alcuna garanzia.
+
+### Componenti di terze parti
+
+`sdr_controller_lvgl/src/lvgl` contiene [LVGL](https://github.com/lvgl/lvgl) 9.1.0, che mantiene la propria licenza MIT ([testo](sdr_controller_lvgl/src/lvgl/LICENCE.txt)).
 
 SDR Console, Elecrow, CrowPanel, SquareLine Studio e Arduino sono marchi dei rispettivi proprietari. Questo progetto non è affiliato a loro.
