@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Controller CrowPanel per SDR Console - Manuale di programmazione</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1d1d1b; }
+h1 { font-size: 24pt; margin: 0 0 4mm; }
+h2 { font-size: 15pt; margin: 8mm 0 3mm; padding-bottom: 1.5mm; border-bottom: 2px solid #00878F; color: #005C5F; break-after: avoid; }
+h3 { font-size: 12pt; margin: 5mm 0 2mm; break-after: avoid; }
+p { margin: 0 0 2.5mm; }
+.cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover .sub { font-size: 13pt; color: #555; margin-bottom: 10mm; }
+.cover .ver { font-size: 10pt; color: #777; margin-top: 12mm; }
+.newpage { break-before: page; }
+.box { border: 1px solid #c9c7bd; border-radius: 6px; padding: 3mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.tip { background: #EAF3DE; border-color: #97C459; }
+.warn { background: #FCEBEB; border-color: #F09595; }
+.info { background: #E6F1FB; border-color: #85B7EB; }
+.box b.t { display: block; margin-bottom: 1mm; }
+ol.steps { padding-left: 6mm; margin: 0 0 3mm; }
+ol.steps li { margin-bottom: 1.5mm; }
+table { border-collapse: collapse; width: 100%; margin: 2mm 0 3mm; break-inside: avoid; }
+th, td { border: 1px solid #c9c7bd; padding: 1.5mm 2mm; text-align: left; vertical-align: top; }
+th { background: #F1EFE8; }
+td.k { width: 36%; font-weight: 600; }
+.shot { box-sizing: border-box; position: relative; display: block; margin: 3mm auto; border: 1px solid #999; break-inside: avoid; }
+.shot img { display: block; width: 100%; }
+.mark { margin: -3px 0 0 -3px; position: absolute; border: 3px solid #E24B4A; border-radius: 4px; }
+.lab { position: absolute; background: #E24B4A; color: #fff; font-weight: 700; font-size: 10pt; border-radius: 50%; width: 6mm; height: 6mm; line-height: 6mm; text-align: center; }
+.n { display: inline-block; background: #E24B4A; color: #fff; font-weight: 700; font-size: 9pt; border-radius: 50%; width: 5mm; height: 5mm; line-height: 5mm; text-align: center; }
+.cap { text-align: center; font-size: 9pt; color: #555; margin-top: -1mm; margin-bottom: 4mm; }
+code, .code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #F1EFE8; padding: 0 1mm; border-radius: 2px; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #F1EFE8; border: 1px solid #d3d1c7; border-radius: 4px; padding: 2.5mm 3mm; margin: 2mm 0 3mm; white-space: pre-wrap; break-inside: avoid; }
+.hl { background: #FAC775; }
+.small { font-size: 9pt; color: #555; }
+.free { border: 3px solid #3B8C1E; border-radius: 8px; background: #EAF3DE; padding: 4mm 5mm; margin: 4mm 0; break-inside: avoid; }
+.free .ft { font-size: 16pt; font-weight: 700; color: #2F6E18; text-align: center; margin-bottom: 1mm; }
+.free .ft + p { text-align: center; font-size: 12pt; }
+.free table { background: #fff; }
+</style>
+</head>
+<body>
+
+<!-- ======================= COPERTINA ======================= -->
+<div class="cover">
+  <svg viewBox="0 0 360 200" style="width:110mm;margin:0 auto 10mm" aria-hidden="true">
+    <rect x="10" y="20" width="200" height="140" rx="10" fill="#00878F"/>
+    <rect x="22" y="44" width="176" height="104" rx="4" fill="#fff"/>
+    <circle cx="36" cy="32" r="6" fill="#fff"/><circle cx="54" cy="32" r="6" fill="#fff"/>
+    <g fill="#00878F" font-family="Consolas,monospace" font-size="11">
+      <text x="30" y="64">#include "Cat.h"</text>
+      <text x="30" y="82">void setup() {</text>
+      <text x="44" y="100">startHardware();</text>
+      <text x="30" y="118">}</text>
+    </g>
+    <path d="M 214 90 L 250 90" stroke="#5F5E5A" stroke-width="4" stroke-dasharray="6 5"/>
+    <circle cx="300" cy="90" r="52" fill="#3a3a38"/><circle cx="300" cy="90" r="46" fill="#000"/>
+    <text x="300" y="86" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">14.200.000</text>
+    <text x="300" y="106" fill="#85B7EB" font-size="11" text-anchor="middle">USB 2,7 kHz</text>
+  </svg>
+  <h1>Controller CrowPanel per SDR Console</h1>
+  <div class="sub">Manuale di programmazione con Arduino IDE e SquareLine Studio</div>
+  <p>Come preparare Arduino IDE, aprire il programma del pannello,<br>modificarlo, compilarlo e caricarlo sul pannello.<br>Come cambiare la grafica con SquareLine Studio, utilizzabile gratis<br>(con limitazioni, previa registrazione).</p>
+  <div class="ver">Firmware 2.0.0 &middot; Arduino IDE 2.3.11 &middot; esp32 3.3.8 &middot; LovyanGFX 1.3.1 &middot; LVGL 9.1.0<br>SquareLine Studio 1.6.3 &middot; dicembre 2026</div>
+</div>
+
+<!-- ======================= 1 ======================= -->
+<h2>Cosa vuoi fare?</h2>
+<table>
+  <tr><th>Voglio...</th><th>Programma da usare</th><th>Capitoli</th></tr>
+  <tr><td class="k">Preparare il PC</td><td>Arduino IDE</td><td>1 e 2 (su questo PC già fatto)</td></tr>
+  <tr><td class="k">Ricaricare il programma nel pannello</td><td>Arduino IDE</td><td>da 3 a 7</td></tr>
+  <tr><td class="k">Cambiare bande, filtri, passi</td><td>Arduino IDE</td><td>8, poi 6 e 7</td></tr>
+  <tr><td class="k">Cambiare colori, posizioni, scritte</td><td>SquareLine Studio, poi Arduino IDE</td><td>da 9 a 13</td></tr>
+  <tr><td class="k">Risolvere un problema</td><td></td><td>7 (caricamento) e 14 (SquareLine)</td></tr>
+</table>
+<h2 class="newpage">1. Prima di cominciare</h2>
+<p>Il programma che gira nel pannello si chiama <b>firmware</b>. È scritto in linguaggio Arduino (C++) e si trova nella cartella:</p>
+<pre>D:\Dropbox\ESP32\Crowpanel 1.46 Per SDR Console\sdr_controller_lvgl\</pre>
+<p>La cartella contiene questi file, che devono restare <b>tutti insieme</b>:</p>
+<table>
+  <tr><th>File o cartella</th><th>Cosa contiene</th></tr>
+  <tr><td class="k">sdr_controller_lvgl.ino</td><td>Il programma principale: comandi, bande, filtri, impostazioni. <b>È il file da aprire.</b></td></tr>
+  <tr><td class="k">Cat.h</td><td>Il dialogo con SDR Console (comandi CAT Kenwood TS-2000).</td></tr>
+  <tr><td class="k">Hardware.h</td><td>Display, touch, manopola e anello di luci del CrowPanel.</td></tr>
+  <tr><td class="k">EncoderDecoder.h, Types.h</td><td>Lettura della manopola e definizioni comuni.</td></tr>
+  <tr><td class="k">lvgl.h</td><td>Un file piccolissimo che collega la grafica. <b>Non cancellarlo.</b></td></tr>
+  <tr><td class="k">src\ui</td><td>Le schermate scritte da SquareLine Studio. Non si toccano a mano.</td></tr>
+  <tr><td class="k">src\lvgl, src\lv_conf.h</td><td>La libreria grafica LVGL 9.1.0, già inclusa: non va installata.</td></tr>
+</table>
+<div class="box warn"><b class="t">Regola d'oro</b>
+Il nome della cartella deve essere uguale al nome del file .ino (<b>sdr_controller_lvgl</b>). Se copi il progetto altrove, copia <b>l'intera cartella</b> e non rinominarla.<br>
+Prima di modificare qualcosa fai una <b>copia di sicurezza</b> della cartella, tenuta <b>fuori</b> dalla cartella del progetto.
+</div>
+<p class="small">Accanto c'è anche la cartella <b>sdr_controller</b>: è il programma precedente (versione 1.0.5), con le stesse funzioni ma senza SquareLine. Resta come riserva e si carica nello stesso modo.</p>
+<p>Servono:</p>
+<ul>
+  <li><b>Arduino IDE 2</b> (su questo PC c'è la versione 2.3.11). Si scarica gratis da <b>arduino.cc &rarr; Software</b>.</li>
+  <li>Una connessione a Internet, solo per la preparazione (capitolo 2).</li>
+  <li>Il pannello collegato al PC con il cavo USB-C dati.</li>
+  <li><b>SquareLine Studio 1.6.3</b>, ma solo per cambiare la grafica (capitolo 9). Si può usare gratis, con limitazioni, previa registrazione.</li>
+</ul>
+<p>La preparazione del capitolo 2 si fa <b>una volta sola</b> per PC. Su questo PC è <b>già stata fatta</b>: puoi passare al capitolo 3.</p>
+
+<!-- ======================= 2 ======================= -->
+<h2 class="newpage">2. Preparare Arduino IDE (una volta sola)</h2>
+
+<h3>2.1 Aggiungere l'indirizzo delle schede ESP32</h3>
+<p>Arduino IDE conosce solo le schede Arduino. Bisogna dirgli dove trovare quelle con chip ESP32.</p>
+<ol class="steps">
+  <li>Apri Arduino IDE.</li>
+  <li>Apri le preferenze: menu <b>File &rarr; Preferences</b> (oppure premi insieme <span class="code">Ctrl</span> e <span class="code">,</span>).</li>
+  <li>Nella casella <b>Additional boards manager URLs</b> <span class="n">1</span> scrivi (o copia e incolla) esattamente:
+  <pre>https://espressif.github.io/arduino-esp32/package_esp32_index.json</pre></li>
+  <li>Premi <b>OK</b> <span class="n">2</span>.</li>
+</ol>
+<div class="shot" style="width:150mm">
+  <img src="img/p02_preferenze.jpg" alt="Preferenze di Arduino IDE">
+  <div class="mark" style="left:36%;top:69.5%;width:39%;height:4%"></div>
+  <div class="lab" style="left:31.5%;top:69.5%">1</div>
+  <div class="mark" style="left:74.6%;top:78.3%;width:5.8%;height:4.4%"></div>
+  <div class="lab" style="left:81%;top:78.5%">2</div>
+</div>
+<div class="cap">File &rarr; Preferences: l'indirizzo delle schede ESP32 di Espressif.</div>
+<p class="small">Se nella casella c'è già un altro indirizzo, non cancellarlo: premi il pulsantino a destra della casella e aggiungi questo su una riga nuova.</p>
+
+<h3 class="newpage">2.2 Installare le schede ESP32 (versione 3.3.8)</h3>
+<ol class="steps">
+  <li>Clicca la <b>seconda icona</b> della barra a sinistra (Boards Manager, gestore schede) <span class="n">1</span>.</li>
+  <li>Nella casella di ricerca <span class="n">2</span> scrivi <b>esp32</b>.</li>
+  <li>Trova la scheda <b>esp32 by Espressif Systems</b> (non "Arduino ESP32 Boards").</li>
+  <li>Nel menu della versione <span class="n">3</span> scegli <b>3.3.8</b>.</li>
+  <li>Premi <b>INSTALL</b> <span class="n">4</span> e aspetta. Scarica circa <b>1,8 GB</b>: con una linea normale ci vogliono 10–20 minuti. Alla fine compare "Successfully installed platform esp32:esp32@3.3.8".</li>
+</ol>
+<div class="shot" style="width:150mm">
+  <img src="img/p03_gestore_schede.jpg" alt="Gestore schede">
+  <div class="mark" style="left:0.6%;top:21%;width:3%;height:4.6%"></div>
+  <div class="lab" style="left:4%;top:25%">1</div>
+  <div class="mark" style="left:5%;top:17%;width:16.4%;height:4%"></div>
+  <div class="lab" style="left:22%;top:17%">2</div>
+  <div class="mark" style="left:5%;top:65.4%;width:5.8%;height:4.6%"></div>
+  <div class="lab" style="left:5.5%;top:70.5%">3</div>
+  <div class="mark" style="left:11.3%;top:65.4%;width:8%;height:4.6%"></div>
+  <div class="lab" style="left:20%;top:65.5%">4</div>
+</div>
+<div class="cap">Boards Manager: esp32 by Espressif Systems, versione 3.3.8.</div>
+<div class="box warn"><b class="t">Perché proprio la 3.3.8</b>
+Il firmware è stato provato con la versione 3.3.8. Le versioni più nuove (es. 4.0.0) possono cambiare il funzionamento della porta USB o della grafica.<br>
+Quando Arduino IDE propone di <b>aggiornare</b> (pulsante UPDATE nel gestore schede, o un avviso in basso a destra), <b>non aggiornare</b> esp32.
+</div>
+
+<h3 class="newpage">2.3 Installare la libreria grafica LovyanGFX (versione 1.3.1)</h3>
+<ol class="steps">
+  <li>Clicca la <b>terza icona</b> della barra a sinistra (Library Manager, gestore librerie) <span class="n">1</span>.</li>
+  <li>Nella casella di ricerca <span class="n">2</span> scrivi <b>LovyanGFX</b>.</li>
+  <li>Nella scheda <b>LovyanGFX by lovyan03</b> scegli la versione <b>1.3.1</b> e premi <b>INSTALL</b> <span class="n">3</span>. Ci vogliono pochi secondi; alla fine compare "1.3.1 installed".</li>
+</ol>
+<div class="shot" style="width:150mm">
+  <img src="img/p05_lovyangfx.jpg" alt="Gestore librerie">
+  <div class="mark" style="left:0.6%;top:28.3%;width:3%;height:4.6%"></div>
+  <div class="lab" style="left:4%;top:32.5%">1</div>
+  <div class="mark" style="left:5%;top:17%;width:16.4%;height:4%"></div>
+  <div class="lab" style="left:22%;top:17%">2</div>
+  <div class="mark" style="left:5%;top:44.4%;width:14.2%;height:4.8%"></div>
+  <div class="lab" style="left:20%;top:44.6%">3</div>
+</div>
+<div class="cap">Library Manager: LovyanGFX 1.3.1.</div>
+<p>Le altre librerie usate dal programma (USB, Preferences, ecc.) fanno già parte delle schede esp32: non serve installare altro. <b>Non installare "lvgl"</b> dal gestore librerie: quella giusta è già nella cartella del programma.</p>
+
+<!-- ======================= 3 ======================= -->
+<h2 class="newpage">3. Aprire il programma</h2>
+<ol class="steps">
+  <li>In Arduino IDE: menu <b>File &rarr; Open...</b></li>
+  <li>Vai nella cartella <b>sdr_controller_lvgl</b> e apri <b>sdr_controller_lvgl.ino</b>.</li>
+  <li>Si apre una finestra con 6 linguette in alto <span class="n">1</span>, una per file. Il file principale è il primo.</li>
+  <li>Se in basso a destra compare "Updates are available for some of your boards" (figura sotto), premi <b>LATER</b>. <b>Non</b> premere INSTALL ALL.</li>
+</ol>
+<div class="shot" style="width:150mm">
+  <img src="img/p01_ide_aperto.jpg" alt="Sketch aperto in Arduino IDE">
+  <div class="mark" style="left:4%;top:13.4%;width:43%;height:4%"></div>
+  <div class="lab" style="left:47.8%;top:13.2%">1</div>
+  <div class="mark" style="left:0.8%;top:8.3%;width:3%;height:4.5%"></div>
+  <div class="lab" style="left:0.9%;top:1.4%">A</div>
+  <div class="mark" style="left:3.8%;top:8.3%;width:3%;height:4.5%"></div>
+  <div class="lab" style="left:3.9%;top:1.4%">B</div>
+  <div class="mark" style="left:10%;top:8.3%;width:19.4%;height:4.5%"></div>
+  <div class="lab" style="left:30%;top:8.4%">C</div>
+</div>
+<div class="cap"><b>1</b> = i file del programma. <b>A</b> = Verify (compila). <b>B</b> = Upload (compila e carica). <b>C</b> = scelta della scheda.</div>
+<div class="shot" style="width:75mm"><img src="img/p10_aggiornamenti.jpg" alt="Avviso aggiornamenti">
+  <div class="mark" style="left:21.5%;top:44%;width:16.5%;height:24%"></div></div>
+<div class="cap">L'avviso degli aggiornamenti: premi LATER.</div>
+
+<!-- ======================= 4 ======================= -->
+<h2 class="newpage">4. Scegliere la scheda e la porta</h2>
+<ol class="steps">
+  <li>Collega il pannello al PC.</li>
+  <li>Clicca il menu <b>Select Board</b> (riquadro C della figura del capitolo 3) e poi <b>Select other board and port...</b></li>
+  <li>Nella casella BOARDS scrivi <b>esp32s3 dev</b> <span class="n">1</span> e clicca <b>ESP32S3 Dev Module</b> <span class="n">2</span>. Se l'elenco non si accorcia, cancella e riscrivi.</li>
+  <li>Nella colonna PORTS clicca la porta del pannello <span class="n">3</span> (su questo PC <b>COM25</b>; vedi il manuale d'uso, capitolo 2, per trovarla).</li>
+  <li>Premi <b>OK</b> <span class="n">4</span>.</li>
+</ol>
+<div class="shot" style="width:150mm">
+  <img src="img/p06_scheda_porta.jpg" alt="Scelta scheda e porta">
+  <div class="mark" style="left:24%;top:39%;width:25.6%;height:5.8%"></div>
+  <div class="lab" style="left:19.5%;top:39.5%">1</div>
+  <div class="mark" style="left:24%;top:45.6%;width:25.6%;height:5.6%"></div>
+  <div class="lab" style="left:19.5%;top:46%">2</div>
+  <div class="mark" style="left:50.2%;top:45.6%;width:25.6%;height:5.6%"></div>
+  <div class="lab" style="left:76.5%;top:46%">3</div>
+  <div class="mark" style="left:70.5%;top:79.3%;width:6%;height:4.6%"></div>
+  <div class="lab" style="left:77%;top:79.5%">4</div>
+</div>
+<div class="cap">Select Other Board and Port: ESP32S3 Dev Module sulla porta del pannello.</div>
+
+<!-- ======================= 5 ======================= -->
+<h2 class="newpage">5. Le opzioni della scheda (importante)</h2>
+<p>Apri il menu <b>Tools</b>. Sotto la riga "Port" c'è un lungo elenco di opzioni. Cinque vanno cambiate rispetto a come sono all'inizio; le altre si lasciano come sono. Per cambiarne una, clicca la riga e scegli il valore nel sottomenu che si apre a destra.</p>
+<table>
+  <tr><th>Opzione nel menu Tools</th><th>Valore da scegliere</th><th>A cosa serve</th></tr>
+  <tr><td class="k"><span class="n">1</span> USB CDC On Boot</td><td><b>Enabled</b></td><td>la porta COM che usa SDR Console</td></tr>
+  <tr><td class="k"><span class="n">2</span> Flash Size</td><td><b>16MB (128Mb)</b></td><td>la memoria del pannello</td></tr>
+  <tr><td class="k"><span class="n">3</span> PSRAM</td><td><b>OPI PSRAM</b></td><td>la memoria per la grafica</td></tr>
+  <tr><td class="k"><span class="n">4</span> Upload Mode</td><td><b>USB-OTG CDC (TinyUSB)</b></td><td>caricamento automatico dal cavo USB</td></tr>
+  <tr><td class="k"><span class="n">5</span> USB Mode</td><td><b>USB-OTG (TinyUSB)</b></td><td>il tipo di porta USB (è in fondo al menu: scorri con la rotella)</td></tr>
+  <tr><td>Flash Mode</td><td>QIO 80MHz (già così)</td><td></td></tr>
+  <tr><td>Partition Scheme</td><td>Default 4MB with spiffs (già così)</td><td></td></tr>
+  <tr><td>Erase All Flash Before Sketch Upload</td><td><b>Disabled</b> (già così)</td><td>se fosse Enabled, cancellerebbe bande e impostazioni salvate</td></tr>
+</table>
+<div style="display:flex;gap:6mm;align-items:flex-start">
+<div class="shot" style="width:74mm;flex:0 0 74mm;margin:0">
+  <img src="img/p07_menu_tools.jpg" alt="Menu Tools con le opzioni impostate">
+  <div class="mark" style="left:17.7%;top:35.4%;width:80%;height:3.2%"></div>
+  <div class="lab" style="left:9.5%;top:34.8%">1</div>
+  <div class="mark" style="left:17.7%;top:58%;width:80%;height:3.2%"></div>
+  <div class="lab" style="left:9.5%;top:57.4%">2</div>
+  <div class="mark" style="left:17.7%;top:74.1%;width:80%;height:3.1%"></div>
+  <div class="lab" style="left:9.5%;top:72.2%">3</div>
+  <div class="mark" style="left:17.7%;top:77.3%;width:80%;height:3.1%"></div>
+  <div class="lab" style="left:9.5%;top:77.4%">4</div>
+  <div class="mark" style="left:17.7%;top:83.7%;width:80%;height:3.2%"></div>
+  <div class="lab" style="left:9.5%;top:83.6%">5</div>
+</div>
+<div>
+<p>Il menu Tools come deve apparire alla fine, scorrendo fino in fondo. Controlla anche le righe:</p>
+<ul>
+  <li><b>Board: "ESP32S3 Dev Module"</b></li>
+  <li><b>Port: "COM25"</b> (o la porta del tuo pannello)</li>
+</ul>
+<div class="box tip"><b class="t">Si fa una volta per ogni programma</b>
+Arduino IDE ricorda scheda, porta e opzioni di questo programma: le volte successive basta aprirlo e premere Upload. Se però apri una <b>copia</b> del programma in un'altra cartella, le opzioni tornano ai valori iniziali: impostale di nuovo. Controlla comunque il menu Tools se hai usato l'IDE per altre schede.</div>
+<div class="box warn"><b class="t">Se sbagli un'opzione</b>
+Il caricamento può riuscire lo stesso ma il pannello poi non funziona (schermo nero, porta COM che non compare, SDR Console che non lo vede). Correggi le opzioni e ricarica.</div>
+</div>
+</div>
+
+<!-- ======================= 6 ======================= -->
+<h2 class="newpage">6. Compilare (controllare il programma)</h2>
+<p><b>Compilare</b> vuol dire tradurre il programma nel linguaggio del chip. Serve anche per controllare che non ci siano errori, senza toccare il pannello.</p>
+<ol class="steps">
+  <li>Premi il pulsante <b>Verify</b> (il segno di spunta, in alto a sinistra) <span class="n">1</span>.</li>
+  <li>In basso a destra compare "Compiling sketch..." con una barra. <b>La prima volta ci vogliono circa 10-15 minuti</b>, perché compila anche tutta la libreria grafica: la barra sembra ferma, ma sta lavorando. Le volte successive basta circa un minuto.</li>
+  <li>Se tutto va bene, nella finestra Output in basso compaiono due righe bianche <span class="n">2</span>: "Sketch uses ... bytes (77%)" e "Global variables use ...".</li>
+</ol>
+<div class="shot" style="width:150mm">
+  <img src="img/p08_compilato.jpg" alt="Compilazione riuscita">
+  <div class="mark" style="left:0.8%;top:8.3%;width:3%;height:4.5%"></div>
+  <div class="lab" style="left:4.2%;top:8.5%">1</div>
+  <div class="mark" style="left:4.8%;top:69.2%;width:93.5%;height:5.6%"></div>
+  <div class="lab" style="left:0.3%;top:69.5%">2</div>
+</div>
+<div class="cap">Compilazione riuscita: il programma occupa circa 1.021.000 byte (77% dello spazio).</div>
+<div class="box info"><b class="t">Se compaiono scritte arancioni o rosse</b>
+C'è un errore. La prima riga rossa dice in quale file e a quale riga (es. <code>sdr_controller_lvgl.ino:185:3: error: ...</code>). Nell'editor il numero di riga è a sinistra. Gli errori più comuni:<br>
+&bull; manca una virgola, un punto e virgola <code>;</code> o una parentesi <code>}</code> nella parte che hai modificato;<br>
+&bull; "LovyanGFX.hpp: No such file": la libreria non è installata (capitolo 2.3);<br>
+&bull; errori che parlano di USB o di file mancanti di esp32: controlla che la scheda sia <b>ESP32S3 Dev Module</b> e le opzioni del capitolo 5.<br>
+Se non capisci l'errore, ripristina la copia di sicurezza.
+</div>
+
+<!-- ======================= 7 ======================= -->
+<h2 class="newpage">7. Caricare il programma nel pannello</h2>
+<div class="box warn"><b class="t">Prima di tutto: chiudi SDR Console</b>
+Finché SDR Console è aperto, tiene occupata la porta del pannello e il caricamento non parte.<br>
+In SDR Console premi <b>Stop</b> (ferma la radio) e poi <b>chiudi il programma</b>. <b>Non</b> togliere la spunta alla porta nelle opzioni CAT: con la radio accesa può far chiudere SDR Console all'improvviso.
+</div>
+<ol class="steps">
+  <li>Chiudi SDR Console (vedi sopra).</li>
+  <li>In Arduino IDE premi <b>Upload</b> (la freccia verso destra, accanto a Verify) <span class="n">1</span>. Arduino IDE prima compila, poi carica.</li>
+  <li>Non serve premere tasti sul pannello: l'IDE lo mette da solo in modo programmazione. Lo schermo del pannello si spegne e Windows può fare il suono di dispositivo scollegato e ricollegato: è normale.</li>
+  <li>In basso compaiono le righe "Writing at ..." con la percentuale. Il caricamento dura meno di un minuto.</li>
+  <li>Quando compare <b>"Hash of data verified"</b> e poi <b>"Hard resetting via RTS pin..."</b> <span class="n">2</span> il caricamento è finito. Il pannello si riavvia da solo e mostra la schermata di attesa.</li>
+  <li>Riapri SDR Console e avvia la radio (Start). Dopo qualche secondo il pannello mostra di nuovo la frequenza.</li>
+</ol>
+<div class="shot" style="width:150mm">
+  <img src="img/p09_caricato.jpg" alt="Caricamento riuscito">
+  <div class="mark" style="left:3.8%;top:8.3%;width:3%;height:4.5%"></div>
+  <div class="lab" style="left:7.2%;top:8.5%">1</div>
+  <div class="mark" style="left:22.8%;top:77.5%;width:76.5%;height:16.3%"></div>
+  <div class="lab" style="left:18.5%;top:78%">2</div>
+</div>
+<div class="cap">Caricamento riuscito: "Hash of data verified", poi il riavvio del pannello. (Figura presa con la versione 1.0.5: i messaggi sono gli stessi, i numeri cambiano.)</div>
+<p class="small">Le scritte "Hard resetting via RTS pin..." e simili, in bianco, non sono errori. Le impostazioni e le memorie di banda salvate nel pannello restano dopo il caricamento.</p>
+
+<h3>Se il caricamento non riesce</h3>
+<table>
+  <tr><th>Messaggio o problema</th><th>Cosa fare</th></tr>
+  <tr><td class="k">"Port busy", "Access denied", "Impossibile aprire la porta"</td><td>Qualche programma usa la porta: chiudi SDR Console (e il Serial Monitor dell'IDE, se aperto) e riprova.</td></tr>
+  <tr><td class="k">"No serial data received", "Failed to connect", "No upload port found"</td><td>Controlla che Upload Mode sia <b>USB-OTG CDC (TinyUSB)</b> e che la porta sia quella giusta. Stacca e riattacca il cavo, riscegli la porta in Select Board e riprova.</td></tr>
+  <tr><td class="k">La porta COM25 non compare più</td><td>Dopo un caricamento con opzioni sbagliate il pannello può non presentarsi più come porta seriale. Il chip ESP32-S3 si può sempre mettere a mano in programmazione tenendo premuto il suo tasto <b>BOOT</b> mentre si collega il cavo USB (la posizione del tasto è nella documentazione Elecrow del CrowPanel 1.46"); compare una porta nuova: sceglila, correggi le opzioni e premi Upload. <i>Questa procedura non è stata provata su questo pannello.</i></td></tr>
+  <tr><td class="k">Il pannello funziona ma SDR Console non lo vede</td><td>Chiudi e riapri SDR Console: non riapre da solo la porta dopo un riavvio del pannello.</td></tr>
+</table>
+
+<!-- ======================= 8 ======================= -->
+<h2 class="newpage">8. Modifiche facili</h2>
+<p>Ecco le parti del programma pensate per essere cambiate senza conoscere a fondo il codice. Sono tutte nel file <b>sdr_controller_lvgl.ino</b>. Per colori, posizioni e scritte usa invece SquareLine (dal capitolo 9). Per trovarle usa <b>Edit &rarr; Find</b> (<span class="code">Ctrl</span>+<span class="code">F</span>) e cerca la parola indicata.</p>
+<div class="box tip"><b class="t">Metodo sicuro, sempre uguale</b>
+1) copia di sicurezza della cartella; 2) cambia <b>solo i numeri o le scritte tra virgolette</b>, lasciando virgole, parentesi e punti e virgola come sono; 3) <b>Verify</b>; 4) se va bene, chiudi SDR Console e <b>Upload</b>; 5) prova il pannello.
+</div>
+
+<h3>8.1 Frequenze di partenza delle bande &ndash; cerca <code>BANDS[]</code></h3>
+<pre>static const BandDef BANDS[] = {
+  {"160", 1810000ULL, 2000000ULL, <span class="hl">1840000</span>ULL, <span class="hl">1</span>},
+  {"80", 3500000ULL, 3800000ULL, <span class="hl">3650000</span>ULL, <span class="hl">1</span>},
+  ...
+  {"20", 14000000ULL, 14350000ULL, <span class="hl">14200000</span>ULL, <span class="hl">2</span>},</pre>
+<p>Ogni riga è una banda: <b>nome</b> (solo un promemoria), <b>inizio</b> e <b>fine</b> della banda in Hz, <b>frequenza di partenza</b> in Hz (evidenziata), <b>modo di partenza</b> (evidenziato: 1 = LSB, 2 = USB, 3 = CW, 4 = FM, 5 = AM, 7 = CW-R). Inizio e fine servono a capire in che banda ti trovi (tasto viola).</p>
+<ul>
+  <li>Le frequenze si scrivono in Hz, <b>senza punti</b>, seguite da <code>ULL</code>: 7.074 MHz = <code>7074000ULL</code>.</li>
+  <li>Le prime 10 righe vanno nella pagina Bande HF, le altre 6 nella pagina VHF/UHF. <b>Non aggiungere e non togliere righe</b>: la disposizione dei tasti è fatta per 10 + 6 bande. Puoi però cambiare le frequenze di una riga (es. trasformare "13 cm" in un'altra banda).</li>
+  <li>La scritta <b>sul tasto</b> non si cambia qui, ma in SquareLine (esempio 4, capitolo 12).</li>
+  <li>La frequenza di partenza si usa solo finché la banda non ha una memoria: dopo, il pannello ricorda l'ultima frequenza usata.</li>
+</ul>
+
+<h3>8.2 Preset e limiti del filtro &ndash; cerca <code>FILTER_PRESETS</code></h3>
+<pre>static const int FILTER_PRESETS[4][3] = {
+  {<span class="hl">1800, 2700, 3000</span>}, {<span class="hl">250, 500, 1000</span>}, {<span class="hl">6000, 8000, 10000</span>}, {<span class="hl">12500, 25000, 350000</span>},
+};
+...
+static const int FILTER_MIN[4] = {200, 50, 1000, 2000};
+static const int FILTER_MAX[4] = {6000, 3000, 20000, 350000};</pre>
+<p>I quattro gruppi sono, in ordine: <b>SSB</b>, <b>CW</b>, <b>AM</b>, <b>FM</b>. Ogni gruppo ha i 3 tasti preset della pagina Filtro, in Hz. <code>FILTER_MIN</code> e <code>FILTER_MAX</code> sono i limiti della manopola, nello stesso ordine. Tieni ogni preset tra il suo minimo e il suo massimo.</p>
+
+<h3>8.3 Passi di sintonia &ndash; cerca <code>STEPSETS</code></h3>
+<pre>static const uint32_t DEFAULT_STEP = <span class="hl">100000</span>;   // 100 kHz
+static const uint32_t STEPSETS[4][7] = {
+  {1, 10, 100, 1000, 10000, 100000, 1000000},
+  {10, 100, 1000, 10000, 100000, 1000000, 0},
+  {1000, 10000, 100000, 1000000, 0, 0, 0},
+  {100, 1000, 6250, 12500, 25000, 100000, 1000000},
+};
+static const char *const STEPSET_LABEL[4] = {"1 ... 1M", "10 ... 1M", "1k ... 1M", "100 ... 1M"};</pre>
+<p>Sono le 4 serie di passi tra cui si sceglie nella pagina Impostazioni. Ogni serie ha fino a 7 passi in Hz; gli <code>0</code> in fondo vogliono dire "nessun altro passo". <code>STEPSET_LABEL</code> è la scritta mostrata nelle Impostazioni: se cambi una serie, aggiorna anche la sua scritta.</p>
+<p><code>DEFAULT_STEP</code> è il passo usato all'accensione e dopo il cambio di serie (100000 = 100 kHz). Ogni serie deve contenere quel valore; se non lo contiene, la serie parte dal suo primo passo.</p>
+
+<h3>8.4 Ritorno automatico al VFO &ndash; cerca <code>30000</code></h3>
+<pre>... (int32_t)(millis() - lastActivity) &gt; <span class="hl">30000</span>) { page = P_VFO; ...</pre>
+<p>30000 sono i millisecondi (30 secondi) dopo i quali il pannello torna alla pagina VFO. Per 1 minuto scrivi <code>60000</code>.</p>
+
+<h3>8.5 Numero di versione &ndash; cerca <code>FIRMWARE_VERSION</code></h3>
+<pre>#define FIRMWARE_VERSION "<span class="hl">2.0.0</span>"</pre>
+<p>È la scritta in basso nella pagina Impostazioni. Cambiala a ogni modifica (es. "2.0.1"), così sul pannello vedi subito se il caricamento è andato a buon fine.</p>
+
+<div class="box info"><b class="t">Modifiche più profonde</b>
+Pagine nuove, tasti nuovi e comandi CAT richiedono di conoscere il C++. Le note tecniche sul dialogo con SDR Console (quali comandi accetta, quali no, i codici dei modi) sono nel file <b>NOTE_CAT.md</b> nella cartella del progetto.
+</div>
+
+<!-- ======================= 9 ======================= -->
+<h2 class="newpage">9. SquareLine Studio: installarlo e registrarlo</h2>
+<p><b>SquareLine Studio</b> è un programma per disegnare schermate con il mouse: si spostano gli oggetti, si cambiano colori, caratteri e scritte, e il programma scrive da solo il codice. Le 8 schermate del pannello sono disegnate così. Per usare il pannello <b>non serve</b>: serve solo se vuoi cambiarne l'aspetto.</p>
+
+<div class="free">
+<div class="ft">SquareLine Studio si può usare GRATIS</div>
+<p>con <b>limitazioni</b> e <b>previa registrazione</b> sul sito squareline.io. La licenza gratuita si chiama <b>PERSONAL</b>.</p>
+<table>
+  <tr><th>Limiti della licenza gratuita PERSONAL</th><th>Quanto usa il nostro progetto</th></tr>
+  <tr><td>solo uso personale, <b>non commerciale</b></td><td>uso personale</td></tr>
+  <tr><td>massimo <b>10 schermate</b></td><td>8 &mdash; ne restano 2</td></tr>
+  <tr><td>massimo <b>150 oggetti</b> (widget)</td><td>112 &mdash; ne restano 38</td></tr>
+  <tr><td>massimo 1 componente, 5 colori globali, 2 temi</td><td>nei limiti</td></tr>
+</table>
+<p style="margin:0">Il progetto del pannello sta <b>dentro i limiti</b>: si può aprire, modificare ed esportare con la licenza gratuita.</p>
+</div>
+
+<table>
+  <tr><th>Come si può usare</th><th>Registrazione</th><th>Costo</th><th>Note</th></tr>
+  <tr><td><b>Prova (Trial)</b></td><td>non serve</td><td>gratis per 30 giorni</td><td>Tutte le funzioni, solo per valutare il programma.</td></tr>
+  <tr><td><b>PERSONAL</b></td><td><b>obbligatoria</b></td><td><b>gratis</b></td><td>Con i limiti del riquadro sopra. <b>È quella che serve qui.</b></td></tr>
+  <tr><td>Small Business, Business...</td><td>obbligatoria</td><td>a pagamento</td><td>Solo per lavoro. Qui non servono.</td></tr>
+</table>
+<p class="small">Condizioni lette sul sito squareline.io (pagine Downloads e Licenses) a dicembre 2026: possono cambiare.</p>
+
+<h3 class="newpage">9.1 Scaricare e installare</h3>
+<p>Su questo PC è <b>già installato</b> (versione 1.6.3, licenza PERSONAL): passa al capitolo 10. Per un altro PC:</p>
+<ol class="steps">
+  <li>Controlla il PC: Windows 7 o più nuovo a 64 bit, 4 GB di RAM, 2 GB liberi sul disco, collegamento a Internet per attivare la licenza.</li>
+  <li>Nel browser scrivi l'indirizzo <b>squareline.io/downloads</b>. Scaricalo solo da questo sito.</li>
+  <li>Scorri fino a <b>SquareLine Studio 1.6.3</b> e premi <b>WINDOWS</b> <span class="n">1</span>.</li>
+  <li>Apri la cartella Download. Se il file scaricato è compresso (.zip): clic destro &rarr; <b>Estrai tutto</b>.</li>
+  <li>Doppio clic su <b>SquareLine_Studio_Setup.exe</b> e segui le istruzioni, lasciando le scelte proposte.</li>
+  <li>Avvia <b>SquareLine Studio</b> dal menu Start. L'avvio richiede circa mezzo minuto: aspetta.</li>
+</ol>
+<div class="shot" style="width:120mm">
+  <img src="img/s01_sito.jpg" alt="Pagina di scaricamento">
+  <div class="mark" style="left:22.5%;top:58.5%;width:18.8%;height:13.5%"></div>
+  <div class="lab" style="left:16.5%;top:61%">1</div>
+</div>
+<div class="cap">squareline.io/downloads: scegli WINDOWS.</div>
+<div class="box warn"><b class="t">Usa la versione 1.6.3 o una più nuova, mai una più vecchia</b>
+Un progetto salvato con una versione nuova non si apre più con una vecchia. Prima di passare a una versione successiva fai una copia della cartella <b>squareline</b>.</div>
+
+<h3 class="newpage">9.2 Registrarsi e attivare la licenza gratuita</h3>
+<div style="display:flex;gap:7mm;align-items:flex-start">
+<div style="flex:1">
+<ol class="steps">
+  <li>Apri <b>squareline.io</b> e clicca <b>LICENSES</b> nel menu in alto.</li>
+  <li>Trova il riquadro <b>PERSONAL</b>, quello con scritto <b>Free</b> <span class="n">1</span>, e premi <b>TRY NOW</b> <span class="n">2</span>. Non premere "BUY NOW": sono le licenze a pagamento.</li>
+  <li>Segui le istruzioni del sito per creare l'account con il tuo indirizzo e-mail e una password. Annotali: servono anche nel programma.</li>
+  <li>Apri SquareLine Studio e accedi con lo stesso indirizzo e la stessa password (<b>LOGIN</b>, in alto a destra nella finestra iniziale).</li>
+  <li>Se il programma chiede quale licenza usare, scegli <b>PERSONAL</b>.</li>
+</ol>
+<p><b>Controllo:</b> premi la rotellina dentata in alto a destra (Preferences). Alla voce <b>Licence Type</b> deve esserci scritto <b>PERSONAL</b> <span class="n">3</span>.</p>
+</div>
+<div class="shot" style="flex:0 0 52mm;width:52mm;margin:0">
+  <img src="img/s14_personal.jpg" alt="Licenza Personal">
+  <div class="mark" style="left:30%;top:6%;width:39%;height:9%"></div>
+  <div class="lab" style="left:16%;top:7%">1</div>
+  <div class="mark" style="left:32%;top:82.5%;width:35.5%;height:8.5%"></div>
+  <div class="lab" style="left:18%;top:83.5%">2</div>
+</div>
+</div>
+<div class="shot" style="width:105mm">
+  <img src="img/s03_licenza.jpg" alt="Preferenze: licenza">
+  <div class="mark" style="left:2%;top:61.3%;width:33%;height:4.2%"></div>
+  <div class="lab" style="left:36%;top:61%">3</div>
+  <div class="mark" style="left:68%;top:63.5%;width:26%;height:4.5%"></div>
+  <div class="lab" style="left:62%;top:63.3%">4</div>
+</div>
+<div class="cap">Preferences: tipo di licenza (<b>3</b>) e tasto per spostarla su un altro PC (<b>4</b>). Il codice personale è coperto.</div>
+<div class="box info"><b class="t">Una licenza = una persona e un computer</b>
+Per usare SquareLine su un altro PC, prima premi <b>REVOKE LICENCE</b> (4) sul vecchio, poi accedi sul nuovo.</div>
+<p class="small">I passaggi di registrazione sul sito (punti 2–5) sono descritti dalle pagine ufficiali: la licenza di questo PC era già attiva, quindi non sono stati rifatti. Il testo dei pulsanti può essere un po' diverso.</p>
+
+<!-- ======================= 10 ======================= -->
+<h2 class="newpage">10. Aprire il progetto e conoscere la finestra</h2>
+<div class="box warn"><b class="t">Prima di tutto: la copia di sicurezza</b>
+Con SquareLine chiuso, copia in un altro posto le cartelle <b>squareline</b> e <b>sdr_controller_lvgl</b>. Se combini un pasticcio, le rimetti al loro posto e torna tutto come prima.</div>
+
+<h3>10.1 Aprire il progetto</h3>
+<ol class="steps">
+  <li>Avvia SquareLine Studio: compare la finestra iniziale, sulla scheda <b>Open</b>.</li>
+  <li>Se vedi il riquadro <b>CrowPanel_SDR</b> <span class="n">1</span>, fai <b>doppio clic</b>: il progetto si apre. Se non succede niente, riprova il doppio clic.</li>
+  <li>Se non lo vedi (PC nuovo), premi <b>IMPORT PROJECT</b> <span class="n">2</span>, vai in <b>squareline\CrowPanel_SDR</b>, clicca <b>CrowPanel_SDR.spj</b> <span class="n">3</span> e premi <b>Apri</b> <span class="n">4</span>.</li>
+</ol>
+<div class="shot" style="width:125mm">
+  <img src="img/s02_avvio.jpg" alt="Finestra iniziale di SquareLine">
+  <div class="mark" style="left:1%;top:13.6%;width:16.8%;height:23.6%"></div>
+  <div class="lab" style="left:7%;top:38%">1</div>
+  <div class="mark" style="left:55.5%;top:93.8%;width:14.2%;height:4.3%"></div>
+  <div class="lab" style="left:50%;top:92.6%">2</div>
+</div>
+<div class="cap">Finestra iniziale. La X in un riquadro toglie il progetto dall'elenco (chiede conferma).</div>
+<div class="shot" style="width:125mm">
+  <img src="img/s04_apri_progetto.jpg" alt="Scelta del progetto">
+  <div class="mark" style="left:14.8%;top:50.8%;width:57.3%;height:5.8%"></div>
+  <div class="lab" style="left:73%;top:50.6%">3</div>
+  <div class="mark" style="left:82.5%;top:91.4%;width:7.6%;height:5.6%"></div>
+  <div class="lab" style="left:77%;top:91%">4</div>
+</div>
+<div class="cap">Import Project: il file da scegliere è CrowPanel_SDR.spj.</div>
+
+<h3 class="newpage">10.2 Le parti della finestra</h3>
+<div class="shot" style="width:178mm">
+  <img src="img/s05_finestra.jpg" alt="Finestra di lavoro di SquareLine">
+  <div class="mark" style="left:0.1%;top:8.6%;width:14.7%;height:28%"></div><div class="lab" style="left:10%;top:30%">A</div>
+  <div class="mark" style="left:15.1%;top:8.6%;width:13.8%;height:33%"></div><div class="lab" style="left:24.5%;top:35.5%">B</div>
+  <div class="mark" style="left:29.2%;top:21%;width:54%;height:52%"></div><div class="lab" style="left:54.5%;top:67.5%">C</div>
+  <div class="mark" style="left:84.6%;top:8.6%;width:15%;height:90%"></div><div class="lab" style="left:95.5%;top:92%">D</div>
+  <div class="mark" style="left:36.6%;top:9.2%;width:8.2%;height:5%"></div><div class="lab" style="left:45.5%;top:9%">E</div>
+  <div class="mark" style="left:29.2%;top:81.5%;width:54%;height:17.4%"></div><div class="lab" style="left:78%;top:90%">F</div>
+  <div class="mark" style="left:0.1%;top:37.2%;width:14.7%;height:61.5%"></div><div class="lab" style="left:10%;top:91.5%">G</div>
+</div>
+<div class="cap">Il progetto aperto: le 8 schermate del pannello al centro.</div>
+<table>
+  <tr><th>Zona</th><th>A cosa serve</th></tr>
+  <tr><td class="k">A &ndash; Screens</td><td>L'elenco delle 8 schermate. Clicca un nome per lavorare su quella schermata (diventa verde).</td></tr>
+  <tr><td class="k">B &ndash; Hierarchy</td><td>Gli oggetti della schermata scelta. <b>È il modo più sicuro per selezionare un oggetto</b>: clicca il suo nome.</td></tr>
+  <tr><td class="k">C &ndash; Area di disegno</td><td>L'anteprima. L'oggetto scelto ha una cornice azzurra.</td></tr>
+  <tr><td class="k">D &ndash; Inspector</td><td>Le proprietà dell'oggetto scelto: posizione, testo, colori, carattere.</td></tr>
+  <tr><td class="k">E &ndash; Contatori</td><td>Quante schermate e quanti oggetti usi, rispetto al massimo della licenza gratuita (8/10 e 112/150).</td></tr>
+  <tr><td class="k">F &ndash; Console</td><td>I messaggi: "File Saved", "Export Succeeded".</td></tr>
+  <tr><td class="k">G &ndash; Widgets</td><td>Oggetti nuovi da aggiungere. Per le modifiche di questo manuale non serve.</td></tr>
+</table>
+<div class="box tip"><b class="t">Tre trucchi che evitano arrabbiature</b>
+1. In <b>Inspector</b> il primo clic a volte serve solo ad "attivare" il pannello: se non succede niente, <b>clicca di nuovo</b> o fai doppio clic.<br>
+2. Le sezioni si aprono e si chiudono cliccando il loro titolo (il triangolino). Se quello che cerchi è troppo in basso, <b>chiudi le sezioni sopra</b> invece di scorrere.<br>
+3. Hai sbagliato? Premi la freccia curva <b>annulla</b>, in alto a sinistra sopra l'area di disegno.
+</div>
+
+<h3>10.3 Le schermate e i loro nomi</h3>
+<table>
+  <tr><th>Schermata</th><th>Pagina del pannello</th><th>Oggetti principali</th></tr>
+  <tr><td>ScrAttesa</td><td>Attesa di SDR Console</td><td>ArcAttesa, TxtAttesa3</td></tr>
+  <tr><td>ScrVfo</td><td>1 &ndash; VFO</td><td>TxtFreq, TxtModo, TxtPasso, TxtSegnale, TxtStato, ArcSmeter</td></tr>
+  <tr><td>ScrModo</td><td>2 &ndash; Modo</td><td>TitModo, BtnUSB, BtnLSB, BtnCW, BtnCWR, BtnAM, BtnFM</td></tr>
+  <tr><td>ScrFiltro</td><td>3 &ndash; Filtro</td><td>TxtLarghezza, BtnPreset1–3, BtnManopola, BarraFondo, BarraFiltro</td></tr>
+  <tr><td>ScrAudio</td><td>4 &ndash; Audio</td><td>TxtVolume, ArcVolume, BtnAgcOff/Fast/Med/Slow, BtnMute</td></tr>
+  <tr><td>ScrHf</td><td>5 &ndash; Bande HF</td><td>BtnB160 ... BtnB10</td></tr>
+  <tr><td>ScrVhf</td><td>6 &ndash; Bande VHF/UHF</td><td>BtnB6m ... BtnB13cm</td></tr>
+  <tr><td>ScrImpost</td><td>7 &ndash; Impostazioni</td><td>RigaLumi, RigaPassi, RigaLed, RigaRx, TxtVersione</td></tr>
+</table>
+<p class="small">I nomi che iniziano con <b>Btn</b> sono tasti; quelli che iniziano con <b>Txt</b> e <b>Tit</b> sono scritte. La scritta di un tasto è un oggetto dentro il tasto (es. TxtUSB dentro BtnUSB).</p>
+
+<!-- ======================= 11 ======================= -->
+<h2 class="newpage">11. Cosa si può cambiare e cosa no</h2>
+<table>
+  <tr><th style="background:#EAF3DE">Si può</th><th style="background:#FCEBEB">Non si deve</th></tr>
+  <tr><td>Spostare gli oggetti. I tasti funzionano nel posto nuovo.</td><td><b>Cambiare il nome</b> di un oggetto o di una schermata: il programma li cerca per nome e non compila più.</td></tr>
+  <tr><td>Cambiare misura, colori, bordi e caratteri.</td><td><b>Cancellare</b> oggetti o schermate, per lo stesso motivo. Per nascondere una scritta usa <b>Flags &rarr; Hidden</b>.</td></tr>
+  <tr><td>Cambiare le scritte fisse: titoli e nomi sui tasti.</td><td>Cambiare le scritte che scrive il programma (frequenza, volume, passo...): in SquareLine sono solo esempi e vengono sostituite.</td></tr>
+  <tr><td>Aggiungere scritte o disegni, entro i limiti della licenza.</td><td>Aggiungere eventi (EVENTS) ai tasti: non scattano, perché tocchi e manopola li gestisce il programma.</td></tr>
+</table>
+
+<h3>Gli stati dei tasti</h3>
+<p>Ogni tasto ha più colori, uno per <b>stato</b>. Lo stato si sceglie nel menu <b>STATE</b> dell'Inspector, prima di cambiare il colore:</p>
+<table>
+  <tr><th>STATE</th><th>Quando si vede</th></tr>
+  <tr><td class="k">DEFAULT</td><td>tasto normale (grigio scuro)</td></tr>
+  <tr><td class="k">CHECKED</td><td>tasto scelto (blu nei modi, verde nei filtri, viola nelle bande, marrone nell'AGC, rosso nel muto)</td></tr>
+  <tr><td class="k">FOCUSED</td><td>cornice bianca della manopola</td></tr>
+  <tr><td class="k">DISABLED</td><td>tasto spento (AGC in FM)</td></tr>
+</table>
+
+<h3>Cose decise dal programma, non da SquareLine</h3>
+<ul>
+  <li>il carattere della frequenza e dei 3 preset del filtro (cambia secondo la lunghezza);</li>
+  <li>il colore dell'S-meter scritto e di BLOCCATO, delle scritte AGC e dell'avviso della schermata di attesa;</li>
+  <li>la versione in fondo alla pagina Impostazioni (capitolo 8.5).</li>
+</ul>
+<h3>I caratteri</h3>
+<p>Nel programma sono accese queste misure del carattere <b>Montserrat</b>: <b>14, 16, 18, 24, 28, 34, 40, 48</b>. Scegli una di queste. Per usarne un'altra (es. la 20) apri con il Blocco note il file <b>sdr_controller_lvgl\src\lv_conf.h</b>, cerca <code>LV_FONT_MONTSERRAT_20</code> e cambia lo <code>0</code> in <code>1</code>. Ogni misura in più occupa spazio nel pannello.</p>
+
+<!-- ======================= 12 ======================= -->
+<h2 class="newpage">12. Quattro esempi, passo per passo</h2>
+<p>Prova gli esempi nell'ordine: dal più facile. Dopo ogni modifica, per vederla sul pannello segui il capitolo 13.</p>
+
+<h3>Esempio 1 &ndash; La frequenza in giallo</h3>
+<ol class="steps">
+  <li>In <b>Screens</b> clicca <b>ScrVfo</b>, poi in <b>Hierarchy</b> clicca <b>TxtFreq</b>. La frequenza ha la cornice azzurra <span class="n">1</span>.</li>
+  <li>In Inspector chiudi le sezioni COMPONENT e LABEL. Controlla che <b>STATE</b> sia <b>DEFAULT</b> <span class="n">2</span>.</li>
+  <li>Sotto <b>STYLE (MAIN) &rarr; Text</b> trova <b>Text Color</b> <span class="n">3</span>: c'è scritto FFFFFF (bianco).</li>
+  <li>Doppio clic sul numero, premi <span class="code">Ctrl</span>+<span class="code">A</span>, scrivi <b>FFD54A</b> e premi <span class="code">Invio</span>.</li>
+</ol>
+<div class="shot" style="width:165mm">
+  <img src="img/s06_es1_prima.jpg" alt="Esempio 1, prima">
+  <div class="mark" style="left:5.4%;top:42.3%;width:16.1%;height:9.1%"></div><div class="lab" style="left:1%;top:42.0%">1</div>
+  <div class="mark" style="left:70%;top:23.5%;width:28.9%;height:4.8%"></div><div class="lab" style="left:65.6%;top:22.6%">2</div>
+  <div class="mark" style="left:72%;top:41.9%;width:10.2%;height:5.3%"></div><div class="lab" style="left:66.5%;top:41.0%">3</div>
+</div>
+<div class="cap">Prima: colore FFFFFF, frequenza bianca.</div>
+<div class="shot" style="width:165mm">
+  <img src="img/s07_es1_dopo.jpg" alt="Esempio 1, dopo">
+  <div class="mark" style="left:72%;top:41.9%;width:25%;height:5.3%"></div>
+</div>
+<div class="cap">Dopo: colore FFD54A, frequenza gialla.</div>
+<div class="box info"><b class="t">Come si scrive un colore</b>
+Sei lettere o cifre, come nelle pagine web: bianco <b>FFFFFF</b> &middot; giallo <b>FFD54A</b> &middot; arancione <b>EF9F27</b> &middot; rosso <b>C0392B</b> &middot; verde <b>3DDC5A</b> &middot; azzurro <b>85B7EB</b> &middot; blu <b>185FA5</b> &middot; grigio <b>9A9A9A</b>. Puoi anche cliccare il rettangolo colorato accanto al numero e scegliere con il mouse.</div>
+
+<h3 class="newpage">Esempio 2 &ndash; Il tasto USB rosso quando è scelto</h3>
+<ol class="steps">
+  <li>In Screens clicca <b>ScrModo</b>, in Hierarchy clicca <b>BtnUSB</b> <span class="n">1</span> (il tasto, non la scritta TxtUSB).</li>
+  <li>In Inspector chiudi COMPONENT e BUTTON. Apri il menu <b>STATE</b> e scegli <b>CHECKED</b> <span class="n">2</span>, che vuol dire "tasto scelto".</li>
+  <li>Sotto <b>STYLE (MAIN) &rarr; Background</b> trova <b>Bg Color</b> <span class="n">3</span>.</li>
+  <li>Doppio clic sul numero, <span class="code">Ctrl</span>+<span class="code">A</span>, scrivi <b>C0392B</b>, <span class="code">Invio</span>.</li>
+</ol>
+<div class="shot" style="width:165mm">
+  <img src="img/s08_es2_stato.jpg" alt="Esempio 2, scelta dello stato">
+  <div class="mark" style="left:28.7%;top:40.6%;width:7%;height:10.4%"></div><div class="lab" style="left:24.3%;top:41.5%">1</div>
+  <div class="mark" style="left:70.1%;top:30.6%;width:26.6%;height:4.2%"></div><div class="lab" style="left:65.6%;top:28.9%">2</div>
+</div>
+<div class="cap">Il menu STATE con CHECKED.</div>
+<div class="shot" style="width:165mm">
+  <img src="img/s09_es2_colore.jpg" alt="Esempio 2, colore">
+  <div class="mark" style="left:72%;top:49.8%;width:25%;height:5.3%"></div><div class="lab" style="left:66.5%;top:49.1%">3</div>
+</div>
+<div class="cap">Il colore dello stato CHECKED. Nell'anteprima il tasto resta grigio: è normale.</div>
+<div class="box warn"><b class="t">L'anteprima mostra solo lo stato normale</b>
+Il rosso si vede <b>solo sul pannello</b>, quando il modo USB è attivo. Se invece il tasto è diventato rosso anche nell'anteprima, eri in STATE DEFAULT: annulla e ripeti.<br>
+La modifica vale per un solo tasto: per averli tutti uguali ripetila su BtnLSB, BtnCW, BtnCWR, BtnAM e BtnFM.</div>
+
+<h3 class="newpage">Esempio 3 &ndash; Spostare una scritta</h3>
+<p>Spostiamo un po' più in basso l'S-meter scritto ("S5").</p>
+<ol class="steps">
+  <li>In Screens clicca <b>ScrVfo</b>, in Hierarchy clicca <b>TxtSegnale</b> <span class="n">1</span>.</li>
+  <li>In Inspector apri la sezione <b>LABEL</b> e guarda sotto <b>Transform</b>: ci sono <b>X</b> (destra/sinistra) e <b>Y</b> (alto/basso).</li>
+  <li>Doppio clic sul numero di <b>Y</b> <span class="n">2</span> (era 90), <span class="code">Ctrl</span>+<span class="code">A</span>, scrivi <b>110</b>, <span class="code">Invio</span>. La scritta scende di 20 punti.</li>
+</ol>
+<div class="shot" style="width:165mm">
+  <img src="img/s10_es3_sposta.jpg" alt="Esempio 3">
+  <div class="mark" style="left:12.1%;top:52.3%;width:2.9%;height:4.8%"></div><div class="lab" style="left:7.7%;top:52.2%">1</div>
+  <div class="mark" style="left:84.5%;top:37.4%;width:14.4%;height:3.9%"></div><div class="lab" style="left:80%;top:33.2%">2</div>
+</div>
+<div class="cap">TxtSegnale con Y = 110: "S5" è più in basso.</div>
+<p>Lo zero è il <b>centro dello schermo</b>: X positivo va a destra, negativo a sinistra; Y positivo va in basso, negativo in alto. Lo schermo va da −180 a +180, ma è <b>rotondo</b>: negli angoli non si vede niente. Puoi anche trascinare l'oggetto con il mouse, ma con i numeri sei più preciso.</p>
+
+<h3 class="newpage">Esempio 4 &ndash; Cambiare un titolo o il nome su un tasto</h3>
+<ol class="steps">
+  <li>In Screens clicca <b>ScrModo</b>, in Hierarchy clicca <b>TitModo</b> <span class="n">1</span>.</li>
+  <li>Nella sezione <b>LABEL</b> scendi fino al riquadro <b>Text</b> <span class="n">2</span>.</li>
+  <li>Doppio clic nel riquadro, <span class="code">Ctrl</span>+<span class="code">A</span>, scrivi <b>Modulazione</b>, poi clicca fuori dal riquadro.</li>
+</ol>
+<div class="shot" style="width:165mm">
+  <img src="img/s11_es4_testo.jpg" alt="Esempio 4">
+  <div class="mark" style="left:30.8%;top:26.8%;width:9.1%;height:4.3%"></div><div class="lab" style="left:40.6%;top:26%">1</div>
+  <div class="mark" style="left:70%;top:91%;width:28.8%;height:8%"></div><div class="lab" style="left:65.6%;top:92%">2</div>
+</div>
+<div class="cap">Il titolo della pagina Modo è diventato "Modulazione".</div>
+<p>Allo stesso modo si cambia il nome su un tasto: apri il tasto nella Hierarchy (triangolino) e scegli la scritta, es. <b>TxtB20</b> dentro BtnB20. La frequenza della banda si cambia invece nel programma (capitolo 8.1).</p>
+<div class="box warn"><b class="t">Lettere accentate</b>
+I caratteri del pannello non hanno le lettere accentate: scrivi <b>a'</b> invece di <b>à</b> (come "Luminosita'"). Altrimenti al loro posto compare un quadratino.</div>
+
+<!-- ======================= 13 ======================= -->
+<h2 class="newpage">13. Portare la nuova grafica sul pannello</h2>
+<p>Sono sempre gli stessi quattro passaggi: <b>Salva &rarr; Esporta &rarr; Compila &rarr; Carica</b>.</p>
+<ol class="steps">
+  <li><b>Salva</b>: menu <b>File &rarr; Save</b>. Nella Console compare "File Saved".</li>
+  <li><b>Esporta</b>: menu <b>Export</b> <span class="n">1</span> &rarr; <b>Export UI Files</b> <span class="n">2</span>. Nella Console deve comparire <b>"Export Succeeded"</b> <span class="n">3</span>. I file vanno da soli nella cartella giusta (<b>sdr_controller_lvgl\src\ui</b>).</li>
+  <li><b>Compila</b>: apri <b>sdr_controller_lvgl.ino</b> in Arduino IDE e premi <b>Verify</b> (capitolo 6).</li>
+  <li><b>Carica</b>: chiudi SDR Console e premi <b>Upload</b> (capitolo 7).</li>
+</ol>
+<div class="shot" style="width:120mm">
+  <img src="img/s12_export.jpg" alt="Menu Export">
+  <div class="mark" style="left:14.8%;top:6.8%;width:6%;height:7.4%"></div><div class="lab" style="left:15%;top:0%">1</div>
+  <div class="mark" style="left:15.2%;top:15.6%;width:17.5%;height:6.3%"></div><div class="lab" style="left:34%;top:14.6%">2</div>
+</div>
+<div class="cap">Export &rarr; Export UI Files. Non usare "Create Template Project".</div>
+<div class="shot" style="width:120mm">
+  <img src="img/s13_export_ok.jpg" alt="Esportazione riuscita">
+  <div class="mark" style="left:0.4%;top:79%;width:22%;height:12%"></div><div class="lab" style="left:23.5%;top:75%">3</div>
+</div>
+<div class="cap">La Console dopo il salvataggio e l'esportazione.</div>
+<div class="box warn"><b class="t">Non mettere file tuoi in sdr_controller_lvgl\src\ui</b>
+A ogni esportazione SquareLine <b>svuota e riscrive</b> tutta la cartella. Non modificare a mano nemmeno i file che contiene: le modifiche andrebbero perse.</div>
+<div class="box info"><b class="t">Se sposti il progetto in un'altra cartella o su un altro PC</b>
+SquareLine ricorda la cartella di esportazione completa. Prima di esportare apri <b>File &rarr; Project Settings</b> e indica come cartella di esportazione dei file UI la nuova <b>...\sdr_controller_lvgl\src\ui</b>.</div>
+
+<!-- ======================= 14 ======================= -->
+<h2 class="newpage">14. SquareLine: se qualcosa non va</h2>
+<table>
+  <tr><th>Problema</th><th>Soluzione</th></tr>
+  <tr><td class="k">Clicco nell'Inspector e non succede niente</td><td>Clicca una seconda volta o fai doppio clic: il primo clic a volte attiva solo il pannello.</td></tr>
+  <tr><td class="k">Ho cambiato CHECKED ma nell'anteprima non si vede</td><td>È normale: si vede solo sul pannello (esempio 2).</td></tr>
+  <tr><td class="k">Sul pannello non è cambiato niente</td><td>Hai saltato un passaggio: Salva, Esporta ("Export Succeeded"), Compila, Carica. Se hai spostato la cartella, controlla dove esporta (capitolo 13).</td></tr>
+  <tr><td class="k">Arduino IDE dice "'ui_...' was not declared in this scope"</td><td>In SquareLine è stato cambiato il nome o cancellato l'oggetto indicato dopo <code>ui_</code>. Rimetti il nome giusto (capitolo 10.3) ed esporta di nuovo.</td></tr>
+  <tr><td class="k">Arduino IDE dice "'lv_font_montserrat_...' was not declared"</td><td>Hai usato una misura di carattere non accesa: scegline una dell'elenco o accendila (capitolo 11).</td></tr>
+  <tr><td class="k">Arduino IDE dice che non trova "lvgl.h"</td><td>Manca il file <b>lvgl.h</b> accanto al programma: rimettilo dalla copia di sicurezza. Non installare la libreria "lvgl" dal gestore librerie: è già dentro la cartella.</td></tr>
+  <tr><td class="k">Il programma chiede se salvare e non ricordo cosa ho toccato</td><td>Scegli <b>DON'T SAVE</b>: il progetto resta com'era all'ultimo salvataggio.</td></tr>
+  <tr><td class="k">SquareLine dice che ho superato i limiti</td><td>La licenza gratuita ammette 10 schermate e 150 oggetti: togli gli oggetti che hai aggiunto.</td></tr>
+  <tr><td class="k">Voglio tornare alla grafica originale</td><td>Rimetti al loro posto le cartelle <b>squareline</b> e <b>sdr_controller_lvgl</b> dalla copia di sicurezza, poi Compila e Carica.</td></tr>
+</table>
+
+<!-- ======================= 15 ======================= -->
+<h2>15. Riassunto rapido</h2>
+<table>
+  <tr><th>Per...</th><th>Fai così</th></tr>
+  <tr><td class="k">Preparare un PC nuovo</td><td>Preferences: indirizzo Espressif &rarr; Boards Manager: esp32 3.3.8 &rarr; Library Manager: LovyanGFX 1.3.1. LVGL è già nella cartella.</td></tr>
+  <tr><td class="k">Impostare la scheda</td><td>Select Board: ESP32S3 Dev Module + porta del pannello. Tools: USB CDC On Boot Enabled, Flash Size 16MB, PSRAM OPI, Upload Mode USB-OTG CDC (TinyUSB), USB Mode USB-OTG (TinyUSB).</td></tr>
+  <tr><td class="k">Usare SquareLine gratis</td><td>Registrati su squareline.io con la licenza <b>PERSONAL</b> (uso non commerciale, massimo 10 schermate e 150 oggetti).</td></tr>
+  <tr><td class="k">Cambiare la grafica</td><td>SquareLine: CrowPanel_SDR &rarr; modifica &rarr; File/Save &rarr; Export/Export UI Files &rarr; "Export Succeeded".</td></tr>
+  <tr><td class="k">Controllare una modifica</td><td>Arduino IDE: Verify.</td></tr>
+  <tr><td class="k">Caricare nel pannello</td><td>Stop e chiudi SDR Console &rarr; Upload &rarr; aspetta "Hash of data verified" &rarr; riapri SDR Console.</td></tr>
+</table>
+
+</body>
+</html>

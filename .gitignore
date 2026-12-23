@@ -1,0 +1,17 @@
+# Risultati della compilazione (contengono anche percorsi del PC)
+**/build/
+/cat_test/bin/
+/sdr_controller/bin/
+/sdr_controller_lvgl/bin/
+
+# File locali di SquareLine Studio (project.info contiene il nome dell'utente)
+/squareline/**/backup/
+/squareline/**/cache/
+/squareline/**/project.info
+
+# Windows, Dropbox
+Thumbs.db
+desktop.ini
+.dropbox*
+*conflicted copy*
+*copia in conflitto*

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Controller CrowPanel per SDR Console - Manuale d'uso</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1d1d1b; }
+h1 { font-size: 24pt; margin: 0 0 4mm; }
+h2 { font-size: 15pt; margin: 8mm 0 3mm; padding-bottom: 1.5mm; border-bottom: 2px solid #185FA5; color: #0C447C; break-after: avoid; }
+h3 { font-size: 12pt; margin: 5mm 0 2mm; break-after: avoid; }
+p { margin: 0 0 2.5mm; }
+.cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover .sub { font-size: 13pt; color: #555; margin-bottom: 10mm; }
+.cover .ver { font-size: 10pt; color: #777; margin-top: 12mm; }
+.newpage { break-before: page; }
+.box { border: 1px solid #c9c7bd; border-radius: 6px; padding: 3mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.tip { background: #EAF3DE; border-color: #97C459; }
+.warn { background: #FCEBEB; border-color: #F09595; }
+.info { background: #E6F1FB; border-color: #85B7EB; }
+.box b.t { display: block; margin-bottom: 1mm; }
+ol.steps { padding-left: 6mm; margin: 0 0 3mm; }
+ol.steps li { margin-bottom: 1.5mm; }
+table { border-collapse: collapse; width: 100%; margin: 2mm 0 3mm; break-inside: avoid; }
+th, td { border: 1px solid #c9c7bd; padding: 1.5mm 2mm; text-align: left; vertical-align: top; }
+th { background: #F1EFE8; }
+td.k { width: 38%; font-weight: 600; }
+.shot { position: relative; display: block; margin: 3mm auto; border: 1px solid #999; break-inside: avoid; }
+.shot img { display: block; width: 100%; }
+.mark { margin: -3px 0 0 -3px; position: absolute; border: 3px solid #E24B4A; border-radius: 4px; }
+.lab { position: absolute; background: #E24B4A; color: #fff; font-weight: 700; font-size: 10pt; border-radius: 50%; width: 6mm; height: 6mm; line-height: 6mm; text-align: center; }
+.cap { text-align: center; font-size: 9pt; color: #555; margin-top: -1mm; margin-bottom: 4mm; }
+.page { display: flex; gap: 6mm; align-items: flex-start; margin: 3mm 0 4mm; break-inside: avoid; }
+.page svg { flex: 0 0 62mm; width: 62mm; height: 62mm; }
+.page > img { flex: 0 0 56mm; width: 56mm; height: 56mm; border: 2mm solid #3a3a38; border-radius: 50%; }
+.row { display: flex; gap: 8mm; justify-content: center; margin: 2mm 0 4mm; break-inside: avoid; }
+.row div { width: 46mm; text-align: center; font-size: 9pt; color: #555; }
+.row img { width: 40mm; height: 40mm; border: 1.5mm solid #3a3a38; border-radius: 50%; display: block; margin: 0 auto 1mm; }
+.row.sm img { width: 31mm; height: 31mm; }
+.page .txt { flex: 1; }
+.page .txt table { margin-top: 0; }
+.key { display: inline-block; border: 1px solid #888; border-radius: 3px; padding: 0 1.5mm; background: #f6f6f4; font-size: 9.5pt; }
+.small { font-size: 9pt; color: #555; }
+</style>
+</head>
+<body>
+
+<!-- ======================= COPERTINA ======================= -->
+<div class="cover">
+  <img src="img/v2_01_vfo.png" alt="" style="width:80mm;height:80mm;margin:0 auto 10mm;border:3mm solid #3a3a38;border-radius:50%">
+  <h1>Controller CrowPanel per SDR Console</h1>
+  <div class="sub">Manuale d'uso passo per passo</div>
+  <p>Pannello Elecrow CrowPanel 1.46" con manopola, collegato via USB al PC<br>e usato come comando a distanza del ricevitore in SDR Console.</p>
+  <div class="ver">Firmware 2.0.0 &middot; SDR Console v3.4 &middot; dicembre 2026</div>
+</div>
+
+<!-- ======================= 1 ======================= -->
+<h2>1. Cosa fa il controller</h2>
+<p>Il pannello rotondo è un telecomando per SDR Console. Con la manopola e lo schermo tattile puoi:</p>
+<ul>
+  <li>sintonizzare la frequenza, come con la manopola di una radio;</li>
+  <li>cambiare il modo (USB, LSB, CW, AM, FM);</li>
+  <li>cambiare la larghezza del filtro;</li>
+  <li>regolare il volume, togliere l'audio (muto) e scegliere l'AGC;</li>
+  <li>saltare a una banda radioamatoriale con un tocco.</li>
+</ul>
+<p>Il pannello parla con SDR Console attraverso il cavo USB, usando lo stesso linguaggio di una radio Kenwood TS-2000 (si chiama <b>CAT</b>). Non serve installare nessun programma o driver.</p>
+
+<div class="box info"><b class="t">Le parti del pannello</b>
+<b>Schermo tattile</b>: mostra le informazioni e i tasti. Si tocca con un dito.<br>
+<b>Manopola</b>: è l'anello che gira attorno allo schermo. Ogni scatto è un passo.<br>
+<b>Pulsante</b>: si preme spingendo lo schermo verso il basso (tutto il display si abbassa un poco con un "clic").<br>
+<b>Anello luminoso</b>: 8 luci colorate attorno allo schermo, mostrano la forza del segnale.<br>
+<b>Presa USB-C</b>: sul retro, per il cavo verso il PC.
+</div>
+
+<!-- ======================= 2 ======================= -->
+<h2>2. Collegare il pannello al PC</h2>
+<ol class="steps">
+  <li>Collega il pannello al PC con un cavo <b>USB-C dati</b> (alcuni cavi servono solo per la ricarica: se il PC non vede il pannello, prova un altro cavo).</li>
+  <li>Il pannello si accende da solo. Finché SDR Console non è collegato vedi la <b>schermata di attesa</b> (vedi capitolo 6).</li>
+  <li>Windows lo vede come porta seriale <b>"Dispositivo seriale USB"</b>, chiamata anche "Dispositivo USB composito". Su questo PC è la porta <b>COM25</b>.</li>
+</ol>
+<div class="box tip"><b class="t">Come scoprire il numero della porta COM</b>
+Clic destro sul pulsante Start di Windows &rarr; <b>Gestione dispositivi</b> &rarr; apri <b>Porte (COM e LPT)</b>. Stacca e riattacca il pannello: la riga che sparisce e ricompare è quella del pannello (es. "Dispositivo seriale USB (COM25)"). Il numero resta lo stesso finché usi la stessa presa USB.
+</div>
+
+<!-- ======================= 3 ======================= -->
+<h2 class="newpage">3. Configurare SDR Console (una volta sola)</h2>
+<p>Questa configurazione si fa <b>una volta sola</b>: SDR Console la ricorda anche dopo averlo chiuso.</p>
+
+<h3>3.1 Avviare la radio</h3>
+<p>Apri SDR Console. Nella finestra <b>Select Radio</b> scegli la tua radio (qui un Airspy) e premi <b>Start</b> <span class="lab" style="position:static;display:inline-block">1</span>.</p>
+<div class="shot" style="width:105mm">
+  <img src="img/01_select_radio.jpg" alt="Finestra Select Radio">
+  <div class="mark" style="left:1%;top:88.5%;width:18%;height:8.5%"></div>
+  <div class="lab" style="left:20%;top:88%">1</div>
+</div>
+<div class="cap">Finestra "Select Radio": premi Start.</div>
+
+<h3>3.2 Aprire le opzioni</h3>
+<p>Nella finestra principale clicca la piccola icona <b>Program Options</b> in alto a destra <span class="lab" style="position:static;display:inline-block">2</span> (accanto alla scritta "Style"). Puoi anche usare il menu <b>Tools &rarr; Options</b>.</p>
+<div class="shot" style="width:160mm">
+  <img src="img/02_finestra_principale.jpg" alt="Finestra principale di SDR Console">
+  <div class="mark" style="left:97.6%;top:2.5%;width:2%;height:3%"></div>
+  <div class="lab" style="left:94.5%;top:6.5%">2</div>
+  <div class="mark" style="left:0.3%;top:49.6%;width:15.6%;height:11%"></div>
+  <div class="lab" style="left:16.5%;top:52%">A</div>
+  <div class="mark" style="left:0.3%;top:15.8%;width:15.6%;height:9.5%"></div>
+  <div class="lab" style="left:16.5%;top:17%">B</div>
+</div>
+<div class="cap">Finestra principale. <b>2</b> = Program Options. <b>A</b> = tasti dei modi di SDR Console. <b>B</b> = frequenza e larghezza del filtro di RX1.</div>
+
+<h3 class="newpage">3.3 Attivare la porta del pannello</h3>
+<ol class="steps">
+  <li>Nell'elenco a sinistra apri <b>Controllers &rarr; CAT (Serial Port) &rarr; Port Selection</b> <span class="lab" style="position:static;display:inline-block">3</span>.</li>
+  <li>Nell'elenco delle porte scorri in basso fino alla porta del pannello (<b>COM25 - Dispositivo USB composito</b>).</li>
+  <li>Metti la spunta nella casella a sinistra <span class="lab" style="position:static;display:inline-block">4</span>.</li>
+  <li>Premi <b>OK</b> <span class="lab" style="position:static;display:inline-block">5</span>.</li>
+</ol>
+<div class="shot" style="width:150mm">
+  <img src="img/04_com25_spuntata.jpg" alt="Port Selection con COM25 spuntata">
+  <div class="mark" style="left:5.6%;top:15%;width:11.8%;height:3.4%"></div>
+  <div class="lab" style="left:18%;top:14.6%">3</div>
+  <div class="mark" style="left:23.4%;top:35.7%;width:56%;height:3.5%"></div>
+  <div class="lab" style="left:80.5%;top:35.4%">4</div>
+  <div class="mark" style="left:80.4%;top:94.6%;width:9.3%;height:4.6%"></div>
+  <div class="lab" style="left:76%;top:94.3%">5</div>
+</div>
+<div class="cap">Program Options &rarr; Controllers &rarr; CAT &rarr; Port Selection: spunta solo la porta del pannello.</div>
+<p>Dopo pochi secondi il pannello lascia la schermata di attesa e mostra la frequenza: in alto compare <b style="color:#2a9d3a">RX1&nbsp;&nbsp;CAT ok</b> in verde.</p>
+
+<div class="box warn"><b class="t">Attenzione: non toccare le altre porte</b>
+Le porte <b>com0com</b> (COM18–COM21 su questo PC) servono ad altri programmi. Mettere o togliere la spunta su queste porte con la radio accesa fa chiudere SDR Console all'improvviso, e dopo l'Airspy non viene più trovato finché non lo stacchi e riattacchi.<br>
+Anche togliere la spunta alla porta del pannello con la radio accesa può far chiudere SDR Console: se devi scollegare il pannello, <b>chiudi SDR Console</b> invece di togliere la spunta.
+</div>
+
+<h3 class="newpage">3.4 Come vengono tradotti AM e FM</h3>
+<p>Il linguaggio CAT conosce solo "AM" e "FM". SDR Console decide come tradurli nella pagina <b>Controllers &rarr; CAT &rarr; Frequency, Mode</b>:</p>
+<div class="shot" style="width:140mm">
+  <img src="img/05_frequency_mode.jpg" alt="Pagina Frequency, Mode">
+  <div class="mark" style="left:24%;top:15%;width:38.5%;height:8.5%"></div>
+  <div class="lab" style="left:63%;top:15.5%">6</div>
+  <div class="mark" style="left:24%;top:29%;width:38.5%;height:8.5%"></div>
+  <div class="lab" style="left:63%;top:29.5%">7</div>
+</div>
+<div class="cap">Frequency, Mode: <b>6</b> = cosa diventa il tasto AM del pannello, <b>7</b> = cosa diventa il tasto FM.</div>
+<table>
+  <tr><th>Tasto sul pannello</th><th>Cosa fa in SDR Console (impostazione attuale)</th></tr>
+  <tr><td class="k">AM</td><td>SAM (AM sincrono). Puoi scegliere AM, ECSS-L, ECSS-U o SAM al punto <b>6</b>.</td></tr>
+  <tr><td class="k">FM</td><td>Narrow FM (N-FM, FM stretta). Puoi scegliere Wide FM al punto <b>7</b>.</td></tr>
+  <tr><td class="k">CW-R</td><td>CW-L (CW sulla banda laterale inferiore).</td></tr>
+</table>
+<div class="box info"><b class="t">Broadcast FM (radio commerciali 88–108 MHz)</b>
+Il modo <b>BC-FM</b> di SDR Console non esiste nel linguaggio CAT, quindi <b>non si può scegliere dal pannello</b>: sceglilo in SDR Console con il tasto BC-FM (riquadro A della pagina precedente). Una volta scelto, dal pannello puoi comunque sintonizzare e cambiare la larghezza del filtro (preset "BC-FM" = 350 kHz). Sul pannello il modo appare come "FM".
+</div>
+
+<!-- ======================= 4 ======================= -->
+<h2 class="newpage">4. I comandi di base</h2>
+<p>Questi gesti valgono in tutte le pagine.</p>
+<table>
+  <tr><th>Gesto</th><th>Cosa fa</th></tr>
+  <tr><td class="k">Trascina il dito verso sinistra (swipe)</td><td>Va alla pagina successiva.</td></tr>
+  <tr><td class="k">Trascina il dito verso destra</td><td>Torna alla pagina precedente. Dopo l'ultima pagina si ricomincia dalla prima.</td></tr>
+  <tr><td class="k">Tocco breve su un tasto</td><td>Preme il tasto. Il tocco conta quando <b>sollevi</b> il dito. Basta sfiorare, non serve premere.</td></tr>
+  <tr><td class="k">Gira la manopola</td><td>Cambia il valore principale della pagina (frequenza, larghezza, volume) oppure sposta la cornice bianca da un tasto all'altro.</td></tr>
+  <tr><td class="k">Pressione breve del pulsante</td><td>Conferma, oppure la funzione indicata per ogni pagina (es. cambia il passo di sintonia).</td></tr>
+  <tr><td class="k">Pressione lunga del pulsante (quasi 1 secondo)</td><td>Sulla pagina VFO blocca e sblocca la sintonia. Nelle altre pagine riporta subito al VFO.</td></tr>
+  <tr><td class="k">Non tocchi niente per 30 secondi</td><td>Il pannello torna da solo alla pagina VFO.</td></tr>
+</table>
+<div class="box tip"><b class="t">Consiglio per lo swipe</b>
+Per lo swipe <b>sfiora</b> lo schermo e fai scorrere il dito per circa un terzo del display. Se spingi forte rischi di far scattare il pulsante: il pannello se ne accorge e, se il dito si è mosso, considera valido solo lo swipe.
+</div>
+<p>I <b>pallini in basso</b> indicano in quale delle 7 pagine ti trovi (quello bianco è la pagina attuale).</p>
+
+<!-- ======================= 5 ======================= -->
+<h2 class="newpage">5. Le pagine, una per una</h2>
+
+<h3>Pagina 1 &ndash; VFO (sintonia)</h3>
+<div class="page">
+<img src="img/v2_01_vfo.png" alt="Pagina VFO">
+<div class="txt">
+<p>È la pagina principale. Mostra, dall'alto: stato del collegamento, <b>frequenza</b> in Hz, <b>modo</b> e larghezza del filtro, <b>passo</b> di sintonia, forza del segnale (S-meter). L'arco verde sul bordo è l'S-meter.</p>
+<table>
+  <tr><td class="k">Manopola</td><td>Sintonizza. Ogni scatto = un passo.</td></tr>
+  <tr><td class="k">Pressione breve</td><td>Passa al passo successivo: 1 Hz &rarr; 10 Hz &rarr; 100 Hz &rarr; 1 kHz &rarr; 10 kHz &rarr; 100 kHz &rarr; 1 MHz &rarr; di nuovo 1 Hz. All'accensione il passo è <b>100 kHz</b>.</td></tr>
+  <tr><td class="k">Pressione lunga</td><td>Blocca la sintonia (compare <b style="color:#E24B4A">BLOCCATO</b>). Ripeti per sbloccare.</td></tr>
+</table>
+</div></div>
+<p class="small">Il primo scatto aggancia la frequenza a un multiplo del passo (es. con passo 1 kHz, da 14.200.350 si va a 14.201.000). La serie di passi si sceglie nella pagina Impostazioni; in ogni serie, all'accensione e dopo aver cambiato serie, il passo riparte da 100 kHz.</p>
+
+<div class="row">
+  <div><img src="img/v2_02_vfo_ghz_blocco.png" alt="">Sintonia bloccata: compare BLOCCATO in rosso</div>
+</div>
+<h3>Pagina 2 &ndash; Modo</h3>
+<div class="page">
+<img src="img/v2_03_modo.png" alt="Pagina Modo">
+<div class="txt">
+<p>Il tasto <b>blu</b> è il modo attivo in SDR Console. La <b>cornice bianca</b> indica il tasto scelto con la manopola.</p>
+<table>
+  <tr><td class="k">Tocco su un tasto</td><td>Cambia subito il modo.</td></tr>
+  <tr><td class="k">Manopola</td><td>Sposta la cornice bianca.</td></tr>
+  <tr><td class="k">Pressione breve</td><td>Attiva il modo con la cornice bianca.</td></tr>
+</table>
+<p class="small">AM diventa SAM e FM diventa N-FM (vedi 3.4). La broadcast FM si sceglie solo in SDR Console.</p>
+</div></div>
+
+<h3 class="newpage">Pagina 3 &ndash; Filtro</h3>
+<div class="page">
+<img src="img/v2_05_filtro_usb.png" alt="Pagina Filtro">
+<div class="txt">
+<p>Mostra la larghezza del filtro, una barra con la sua posizione e, in SSB e CW, i bordi in Hz.</p>
+<table>
+  <tr><td class="k">Tocco su un preset</td><td>Imposta quella larghezza (il preset attivo è verde).</td></tr>
+  <tr><td class="k">Manopola</td><td>Allarga o stringe il filtro.</td></tr>
+  <tr><td class="k">Pressione breve (solo SSB e CW)</td><td>Passa da "larghezza" a "sposta": la manopola sposta il filtro senza cambiarne la larghezza. Premi di nuovo per tornare. Anche il tasto in basso fa la stessa cosa.</td></tr>
+</table>
+</div></div>
+<table>
+  <tr><th>Modo</th><th>Preset</th><th>Manopola</th></tr>
+  <tr><td>USB, LSB</td><td>1,8k &middot; 2,7k &middot; 3k</td><td>da 200 Hz a 6 kHz, passi di 50 Hz</td></tr>
+  <tr><td>CW, CW-R</td><td>250 &middot; 500 &middot; 1k</td><td>da 50 Hz a 3 kHz, passi di 50 Hz</td></tr>
+  <tr><td>AM</td><td>6k &middot; 8k &middot; 10k</td><td>da 1 a 20 kHz, passi di 500 Hz</td></tr>
+  <tr><td>FM (anche BC-FM)</td><td>12,5k &middot; 25k &middot; BC-FM (350 kHz)</td><td>da 2 a 350 kHz: passi di 500 Hz fino a 30 kHz, poi di 5 kHz</td></tr>
+</table>
+
+<div class="row">
+  <div><img src="img/v2_06_filtro_sposta.png" alt="">"manopola: sposta" (verde): la manopola sposta il filtro</div>
+  <div><img src="img/v2_07_filtro_fm.png" alt="">In FM: preset 12,5k, 25k e BC-FM (350 kHz)</div>
+</div>
+<h3 class="newpage">Pagina 4 &ndash; Audio e AGC</h3>
+<div class="page">
+<img src="img/v2_09_audio_muto.png" alt="Pagina Audio">
+<div class="txt">
+<p>Volume di SDR Console (0–100, arco arancione), AGC e muto. Nella foto il muto è attivo: volume 0 e tasto rosso.</p>
+<table>
+  <tr><td class="k">Manopola</td><td>Alza o abbassa il volume (2 per scatto).</td></tr>
+  <tr><td class="k">Tocco Off / Fast / Med / Slow</td><td>Sceglie l'AGC (quello attivo è marrone).</td></tr>
+  <tr><td class="k">Tocco su Mute, o pressione breve</td><td>Muto: il volume va a 0 e il tasto diventa rosso con scritto "Muto". Ripeti per tornare al volume di prima.</td></tr>
+</table>
+<p class="small">In FM e broadcast FM l'AGC non agisce: i tasti si spengono, non rispondono e compare la scritta "AGC non usato in FM".</p>
+</div></div>
+
+<div class="row sm">
+  <div><img src="img/v2_08_audio_fm.png" alt="">In FM i tasti AGC sono spenti e la scritta avvisa</div>
+</div>
+<h3>Pagine 5 e 6 &ndash; Bande HF e Bande VHF/UHF</h3>
+<div class="page">
+<img src="img/v2_10_hf.png" alt="Pagina Bande HF">
+<div class="txt">
+<p>Pagina 5: bande HF da 160 a 10 metri. Pagina 6: 6 m, 4 m, 2 m, 70 cm, 23 cm e 13 cm. Il tasto <b>viola</b> è la banda in cui ti trovi (nella foto i 20 metri); la cornice bianca è quella scelta con la manopola (nella foto i 60 metri).</p>
+<table>
+  <tr><td class="k">Tocco su una banda</td><td>SDR Console salta su quella banda.</td></tr>
+  <tr><td class="k">Manopola + pressione breve</td><td>Scegli la banda con la cornice bianca e confermi.</td></tr>
+</table>
+<p>Ogni banda <b>ricorda</b> l'ultima frequenza e l'ultimo modo che hai usato. La prima volta va su una frequenza di partenza (es. 14.200.000 USB, 7.100.000 LSB). La memoria resta anche a pannello spento.</p>
+</div></div>
+
+<div class="row sm">
+  <div><img src="img/v2_11_vhf.png" alt="">Pagina 6: bande VHF/UHF</div>
+</div>
+<h3 class="newpage">Pagina 7 &ndash; Impostazioni</h3>
+<div class="page">
+<img src="img/v2_12_impostazioni.png" alt="Pagina Impostazioni">
+<div class="txt">
+<p>Per cambiare un'impostazione:</p>
+<ol class="steps">
+  <li>gira la manopola per mettere la cornice bianca sulla riga;</li>
+  <li>premi brevemente (o tocca la riga): la riga diventa marrone (figura sotto);</li>
+  <li>gira la manopola per cambiare il valore;</li>
+  <li>premi di nuovo: il valore viene salvato.</li>
+</ol>
+</div></div>
+<table>
+  <tr><th>Riga</th><th>Valori</th></tr>
+  <tr><td class="k">Luminosità (sul pannello: Luminosita')</td><td>dal 10% al 100%, a passi del 5%.</td></tr>
+  <tr><td class="k">Passi</td><td>la serie di passi del VFO, tutte fino a 1 MHz:<br>
+  <b>1 ... 1M</b>: 1 Hz, 10 Hz, 100 Hz, 1 kHz, 10 kHz, 100 kHz, 1 MHz;<br>
+  <b>10 ... 1M</b>: 10 Hz, 100 Hz, 1 kHz, 10 kHz, 100 kHz, 1 MHz;<br>
+  <b>1k ... 1M</b>: 1 kHz, 10 kHz, 100 kHz, 1 MHz (per spostamenti veloci);<br>
+  <b>100 ... 1M</b>: 100 Hz, 1 kHz, 6,25 kHz, 12,5 kHz, 25 kHz, 100 kHz, 1 MHz (canali VHF/UHF).</td></tr>
+  <tr><td class="k">Anello LED</td><td>S-meter (le luci si accendono col segnale: verde, poi giallo, poi rosso) oppure spento.</td></tr>
+  <tr><td class="k">Ricevitore</td><td>sempre RX1 (il CAT di SDR Console comanda solo il primo ricevitore).</td></tr>
+</table>
+<div class="row"><div><img src="img/v2_13_impost_modifica.png" alt="">Riga "Passi" in modifica</div></div>
+<p class="small">In basso c'è la versione del firmware: con questo manuale deve esserci scritto <b>v2.0.0</b>.</p>
+
+<!-- ======================= 6 ======================= -->
+<h2>6. La schermata di attesa</h2>
+<div class="page">
+<svg viewBox="0 0 360 360" aria-label="Schermata di attesa">
+  <circle cx="180" cy="180" r="179" fill="#3a3a38"/><circle cx="180" cy="180" r="172" fill="#000"/>
+  <circle cx="180" cy="180" r="146" fill="none" stroke="#2a2a2a" stroke-width="8"/>
+  <path d="M 326 180 A 146 146 0 0 1 230 317" fill="none" stroke="#85B7EB" stroke-width="8"/>
+  <text x="180" y="142" fill="#9A9A9A" font-size="20" text-anchor="middle">In attesa di</text>
+  <text x="180" y="184" fill="#fff" font-size="32" font-weight="700" text-anchor="middle">SDR Console</text>
+  <text x="180" y="222" fill="#9A9A9A" font-size="15" text-anchor="middle">attivare la porta del pannello</text>
+  <text x="180" y="246" fill="#9A9A9A" font-size="15" text-anchor="middle">in Controllers &gt; CAT</text>
+</svg>
+<div class="txt">
+<p>Compare quando SDR Console <b>non risponde</b>: all'accensione, se SDR Console è chiuso, se la radio non è avviata, o se la porta non è spuntata. L'arco blu gira per mostrare che il pannello funziona.</p>
+<p>In questa schermata tocchi, swipe, manopola e pulsante <b>non fanno niente</b>. Appena SDR Console risponde ricompare la pagina in cui eri, con i valori aggiornati.</p>
+<p>Se invece c'è scritto in rosso <b style="color:#E24B4A">USB non collegato al PC</b>, il pannello è alimentato ma il PC non lo vede: controlla il cavo (deve essere un cavo dati).</p>
+</div></div>
+
+<!-- ======================= 7 ======================= -->
+<h2>7. Se qualcosa non va</h2>
+<table>
+  <tr><th>Problema</th><th>Soluzione</th></tr>
+  <tr><td class="k">Il pannello resta su "In attesa di SDR Console"</td><td>1. Controlla che in SDR Console la radio sia avviata (Start).<br>2. Controlla la spunta sulla porta del pannello (capitolo 3.3).<br>3. Se il pannello è stato staccato o si è riavviato: <b>chiudi e riapri SDR Console</b>. SDR Console non riapre da solo la porta dopo un riavvio del pannello.</td></tr>
+  <tr><td class="k">La broadcast FM non si sceglie dal pannello</td><td>È normale: sceglila in SDR Console (tasto BC-FM). Dal pannello regoli sintonia e filtro.</td></tr>
+  <tr><td class="k">I tasti AGC sono grigi</td><td>Sei in FM o broadcast FM, dove l'AGC non agisce. Negli altri modi tornano attivi.</td></tr>
+  <tr><td class="k">Il muto del pannello non corrisponde</td><td>Il pannello fa il muto portando il volume a 0. Il tasto "muto" di SDR Console è un'altra cosa e il pannello non lo vede: se l'hai attivato lì, toglilo lì.</td></tr>
+  <tr><td class="k">Lo swipe ogni tanto non cambia pagina</td><td>Sfiora lo schermo senza spingere e fai un movimento più lungo (almeno un terzo dello schermo).</td></tr>
+  <tr><td class="k">La sintonia non si muove</td><td>Forse è bloccata: guarda se c'è "BLOCCATO" sul VFO e fai una pressione lunga per sbloccare.</td></tr>
+  <tr><td class="k">SDR Console si è chiuso da solo dopo aver tolto una spunta</td><td>Riaprilo. Se l'Airspy non viene trovato, staccalo e riattaccalo. In futuro, per scollegare il pannello chiudi SDR Console invece di togliere la spunta.</td></tr>
+</table>
+
+<h2>8. Cosa il pannello non può fare</h2>
+<p>SDR Console accetta dall'esterno (CAT) solo frequenza, modo, filtro, volume e AGC. Queste funzioni si comandano <b>solo con il mouse</b> in SDR Console:</p>
+<ul>
+  <li>squelch, RF gain / guadagno (LNA, Mixer, VGA), noise blanker, noise reduction, notch;</li>
+  <li>scelta della broadcast FM e degli altri modi speciali (W-FM, Wide-U, ECSS, DSB...);</li>
+  <li>ricevitori diversi da RX1;</li>
+  <li>trasmissione: il pannello non manda mai comandi di trasmissione.</li>
+</ul>
+<p class="small">Anche il collegamento MIDI di SDR Console 3.4 non offre squelch, RF gain, NB o NR, per questo non è stato usato.</p>
+
+<h2>9. Cambiare o aggiornare il programma del pannello</h2>
+<p>Per le istruzioni passo per passo c'è un secondo manuale: <b>Manuale_Programmazione_Arduino_IDE.pdf</b>. Spiega come cambiare la grafica con <b>SquareLine Studio</b> (utilizzabile gratis, con limitazioni, previa registrazione) e come caricare il programma con <b>Arduino IDE</b>.</p>
+<table>
+  <tr><th>Cartella del progetto</th><th>Cosa contiene</th></tr>
+  <tr><td class="k">sdr_controller_lvgl</td><td>Il programma attuale, versione <b>2.0.0</b>.</td></tr>
+  <tr><td class="k">squareline\CrowPanel_SDR</td><td>Il progetto della grafica per SquareLine Studio 1.6.3.</td></tr>
+  <tr><td class="k">sdr_controller</td><td>Il programma precedente, versione 1.0.5: stesse funzioni, grafica non modificabile con SquareLine. Resta come riserva.</td></tr>
+  <tr><td class="k">NOTE_CAT.md</td><td>Note tecniche sul dialogo con SDR Console.</td></tr>
+</table>
+<div class="box warn"><b class="t">Se carichi un altro programma nel pannello</b>
+Il pannello contiene un solo programma alla volta. Se lo usi anche per altri progetti, per tornare a comandare SDR Console devi ricaricare la versione 2.0.0.</div>
+
+</body>
+</html>
