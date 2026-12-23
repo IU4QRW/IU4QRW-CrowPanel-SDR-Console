@@ -46,6 +46,10 @@ Le schermate sono un progetto di **SquareLine Studio 1.6.3**, utilizzabile grati
 
 La cartella di esportazione salvata nel progetto è quella del PC dell'autore: prima di esportare impostala su `sdr_controller_lvgl/src/ui` in *File → Project Settings*.
 
+## Base stampabile in 3D
+
+In [modello_3d/Base.stp](modello_3d/Base.stp) c'è la base quadrata da scrivania (70×70 mm, alta 31 mm) da stampare in 3D. Il disegno è di **Elecrow** ed è tratto dal suo repository [CrowPanel 1.46" HMI ESP32 Rotary Display](https://github.com/Elecrow-RD/CrowPanel-1.46inch-HMI-ESP32-Rotary-Display), cartella `3D file`. Dettagli in [modello_3d/LEGGIMI.md](modello_3d/LEGGIMI.md).
+
 ## Cartelle
 
 | Cartella | Contenuto |
@@ -55,6 +59,7 @@ La cartella di esportazione salvata nel progetto è quella del PC dell'autore: p
 | `sdr_controller` | Firmware precedente, versione 1.0.5 (solo LovyanGFX) |
 | `cat_test` | Programma di prova dei comandi CAT |
 | `manuale` | Manuali in PDF e sorgenti HTML |
+| `modello_3d` | Base stampabile in 3D (disegno di Elecrow) |
 
 ## Licenza
 
@@ -65,5 +70,7 @@ Questo progetto è software libero, distribuito con licenza **GNU General Public
 ### Componenti di terze parti
 
 `sdr_controller_lvgl/src/lvgl` contiene [LVGL](https://github.com/lvgl/lvgl) 9.1.0, che mantiene la propria licenza MIT ([testo](sdr_controller_lvgl/src/lvgl/LICENCE.txt)).
+
+`modello_3d/Base.stp` è un disegno di Elecrow: i diritti restano a Elecrow e il file non è coperto dalla GPL-3.0 di questo progetto.
 
 SDR Console, Elecrow, CrowPanel, SquareLine Studio e Arduino sono marchi dei rispettivi proprietari. Questo progetto non è affiliato a loro.
